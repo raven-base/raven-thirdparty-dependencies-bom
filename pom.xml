@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.raven</groupId>
+    <artifactId>raven-thirdparty-dependencies-bom</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Raven Thirdparty Dependencies BOM</name>
+    <description>Manage and configure raven third party libraries</description>
+    <url>https://github.com/raven-base/raven-thirdparty-dependencies-bom</url>
+
+    <scm>
+        <connection>scm:git:git@github.com:raven-base/raven-thirdparty-dependencies-bom.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/raven-base/raven-thirdparty-dependencies-bom.git</developerConnection>
+        <url>https://github.com/raven-base/raven-thirdparty-dependencies-bom</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <resilience4j.version>2.3.0</resilience4j.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>raven.release</id>
+            <url>https://nexus.local.raven.org/repository/maven-releases/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>raven.snapshot</id>
+            <url>https://nexus.local.raven.org/repository/maven-snapshots/</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>raven.release</id>
+            <name>Raven Release Repository</name>
+            <url>https://nexus.local.raven.org/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>raven.snapshot</id>
+            <name>Raven Snapshot Repository</name>
+            <url>https://nexus.local.raven.org/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.github.resilience4j</groupId>
+                <artifactId>resilience4j-bom</artifactId>
+                <version>${resilience4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Thirdparty standalone libraries (e.g. commons-lang3) to be managed will be added here. -->
+        </dependencies>
+    </dependencyManagement>
+</project>
